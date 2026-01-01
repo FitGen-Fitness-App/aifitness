@@ -67,7 +67,7 @@ def update_global_state(exercise_key, temp_state):
         GLOBAL_STATE['stages'][exercise_key] = temp_state['stage']
 
 # --- Endpoint for Resetting State ---
-@app.post("/reset-state/")
+@app.post("/api/exercisechecker/reset-state")
 def reset_state():
     """Resets the global state (counters and landmark window) for a new session."""
     global GLOBAL_STATE
@@ -83,7 +83,7 @@ def reset_state():
 
 
 # --- NEW Endpoint: Video File Analysis (Final Robust Version) ---
-@app.post("/analyze-video/", response_model=AnalysisResult)
+@app.post("/api/exercisechecker/analyze-video", response_model=AnalysisResult)
 async def analyze_video(
     video_file: UploadFile = File(...),
     exercise_name: str = Form("Auto-Detect")
@@ -204,7 +204,7 @@ async def analyze_video(
 
 
 # --- Endpoint: User-Selected Exercise (Live Camera/Single Frame) ---
-@app.post("/analyze-exercise-frame/", response_model=AnalysisResult)
+@app.post("/api/exercisechecker/analyze-exercise-frame", response_model=AnalysisResult)
 async def analyze_exercise_frame(
     frame_file: UploadFile = File(...), 
     exercise_name: str = Form(...) 
@@ -253,7 +253,7 @@ async def analyze_exercise_frame(
 
 
 # --- OLD Endpoint: Auto-Detect (Uses LSTM) ---
-@app.post("/auto-classify-frame/", response_model=AnalysisResult)
+@app.post("/api/exercisechecker/auto-classify-frame", response_model=AnalysisResult)
 async def auto_classify_frame(frame_file: UploadFile = File(...)):
     """
     Handles a single frame for auto-classification (LSTM) AND repetition counting.

@@ -33,7 +33,7 @@ def remove_file(path: str):
     except Exception as e:
         print(f"Error removing file {path}: {e}")
 
-@app.post("/analyze_video/")
+@app.post("/api/exercisechecker/analyze_video/")
 async def analyze_video(
     background_tasks: BackgroundTasks,
     exercise_type: str = Form(...), # Options: 'push_up', 'squat', 'bicep_curl', 'shoulder_press'
